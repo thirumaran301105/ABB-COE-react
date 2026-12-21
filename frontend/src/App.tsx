@@ -17,7 +17,7 @@ export default function App() {
           <color attach="background" args={['#cfd8de']} />
           <ambientLight intensity={0.6} />
           <directionalLight position={[20, 25, 10]} intensity={1.1} castShadow shadow-mapSize={[2048, 2048]} />
-          <Sky sunPosition={[50, 40, 20]} /><hemisphereLight args={[0xffffff, 0x556070, 1.2]} />
+          <Sky sunPosition={[50, 40, 20]} /><hemisphereLight args={[0xffffff, 0x8a8f99, 1.6]} />
           <Building />
           <TeleportTarget onTeleport={(p) => teleportTo(p.x, p.z)}>
             <mesh rotation={[-Math.PI / 2, 0, 0]} position={[15, 0.001, 6]} visible={false}><planeGeometry args={[60, 40]} /><meshBasicMaterial /></mesh>

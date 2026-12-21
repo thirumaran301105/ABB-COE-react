@@ -10,7 +10,7 @@ export function MiniMap() {
   const px = (x: number) => (x + ox) * S, pz = (z: number) => (z + oz) * S
   return (
     <svg width={(bounds.x1 - bounds.x0 + 2) * S} height={(bounds.z1 - bounds.z0 + 2) * S} style={{ ...box, padding: 0 }}>
-      {layout.walls.map((w, i) => <line key={i} x1={px(w.a[0])} y1={pz(w.a[1])} x2={px(w.b[0])} y2={pz(w.b[1])} stroke={w.kind === 'glass' || w.kind === 'frost' ? '#6cf' : '#ccc'} />)}
+      {layout.coll.map((b, i) => <rect key={i} x={px(b[0])} y={pz(b[1])} width={Math.max(1, (b[2] - b[0]) * S)} height={Math.max(1, (b[3] - b[1]) * S)} fill="#9aa3ad" />)}
       {layout.workstations.map((c) => <rect key={c.id} x={px(c.x0)} y={pz(c.z0)} width={c.w * S} height={c.d * S} fill="none" stroke="#fa0" />)}
       <circle cx={px(p.x)} cy={pz(p.z)} r={4} fill="#e0001b" />
       <line x1={px(p.x)} y1={pz(p.z)} x2={px(p.x - Math.sin(p.yaw) * 2)} y2={pz(p.z - Math.cos(p.yaw) * 2)} stroke="#e0001b" />

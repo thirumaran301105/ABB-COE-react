@@ -1,18 +1,15 @@
 import { useEffect, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
-import { allWalls, layout } from '../layout'
+import { layout } from '../layout'
 import { useStore } from '../store'
 
-const R = 0.3, SPEED = 3.2
-const walls = allWalls()
+const R = 0.35, SPEED = 3.2
 function push(p: THREE.Vector3) {
-  for (const [x0, z0, x1, z1] of walls) {
-    const dx = x1 - x0, dz = z1 - z0, l2 = dx * dx + dz * dz
-    const t = Math.max(0, Math.min(1, ((p.x - x0) * dx + (p.z - z0) * dz) / l2))
-    const cx = x0 + t * dx, cz = z0 + t * dz, ex = p.x - cx, ez = p.z - cz, d = Math.hypot(ex, ez)
-    const need = R + 0.1
-    if (d < need && d > 1e-6) { p.x = cx + (ex / d) * need; p.z = cz + (ez / d) * need }
+  for (const [x0, z0, x1, z1] of layout.coll) {
+    const cx = Math.max(x0, Math.min(p.x, x1)), cz = Math.max(z0, Math.min(p.z, z1))
+    const ex = p.x - cx, ez = p.z - cz, d = Math.hypot(ex, ez)
+    if (d < R) { if (d > 1e-6) { p.x = cx + (ex / d) * R; p.z = cz + (ez / d) * R } else { p.x += R } }
   }
 }
 /** First-person controller: WASD + mouse (pointer lock), wall/fence collision, E to interact. Desktop only; VR uses teleport. */
